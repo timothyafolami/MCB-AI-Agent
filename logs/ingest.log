@@ -1,0 +1,19 @@
+2025-09-14 20:52:51.445 | INFO     | __main__:main:113 - Repo root resolved to: /Users/apple/Downloads/MCB-AI-Agent
+2025-09-14 20:52:51.445 | DEBUG    | __main__:collect_docx_files:24 - Collecting .docx files from file=None directory=/Users/apple/Downloads/MCB-AI-Agent/data
+2025-09-14 20:52:51.445 | INFO     | __main__:collect_docx_files:49 - Found 1 .docx file(s)
+2025-09-14 20:52:51.445 | INFO     | __main__:main:134 - Found 1 file(s) for ingestion
+2025-09-14 20:52:51.445 | INFO     | __main__:ingest:54 - Starting ingestion with model=all-MiniLM-L6-v2 -> out='/Users/apple/Downloads/MCB-AI-Agent/data/my_rag_index'
+2025-09-14 20:52:51.445 | DEBUG    | src.data_loader.ingest_data:__init__:16 - Initializing DocumentProcessor with RecursiveCharacterTextSplitter
+2025-09-14 20:52:51.446 | INFO     | src.data_loader.vector_store:__init__:17 - Initializing VectorStore with model=all-MiniLM-L6-v2
+2025-09-14 20:52:59.280 | INFO     | __main__:ingest:60 - Processing file: /Users/apple/Downloads/MCB-AI-Agent/data/Targeted Infections.docx
+2025-09-14 20:52:59.281 | INFO     | src.data_loader.ingest_data:load_docx_with_pages:25 - Loading DOCX: /Users/apple/Downloads/MCB-AI-Agent/data/Targeted Infections.docx
+2025-09-14 20:52:59.418 | DEBUG    | src.data_loader.ingest_data:load_docx_with_pages:40 - Split into 50 chunk(s) via python-docx
+2025-09-14 20:52:59.418 | INFO     | src.data_loader.ingest_data:load_docx_with_pages:51 - Created 50 chunk(s) from /Users/apple/Downloads/MCB-AI-Agent/data/Targeted Infections.docx using python-docx
+2025-09-14 20:52:59.418 | DEBUG    | src.data_loader.ingest_data:load_docx_with_pages:80 - Returning 50 chunk(s) for /Users/apple/Downloads/MCB-AI-Agent/data/Targeted Infections.docx
+2025-09-14 20:52:59.418 | INFO     | __main__:ingest:80 - Total chunks after reassignment: 50
+2025-09-14 20:52:59.418 | DEBUG    | src.data_loader.vector_store:create_embeddings:26 - Encoding 50 text(s) into embeddings
+2025-09-14 20:53:00.713 | DEBUG    | src.data_loader.vector_store:build_index:39 - Embeddings shape: (50, 384)
+2025-09-14 20:53:00.714 | DEBUG    | src.data_loader.vector_store:build_index:43 - FAISS IndexFlatIP created
+2025-09-14 20:53:00.726 | INFO     | src.data_loader.vector_store:build_index:50 - FAISS index built with 50 chunks
+2025-09-14 20:53:00.727 | INFO     | src.data_loader.vector_store:save_index:80 - Saved index to /Users/apple/Downloads/MCB-AI-Agent/data/my_rag_index.index and chunks to /Users/apple/Downloads/MCB-AI-Agent/data/my_rag_index.chunks
+2025-09-14 20:53:00.728 | SUCCESS  | __main__:ingest:86 - Saved index to: /Users/apple/Downloads/MCB-AI-Agent/data/my_rag_index.index and /Users/apple/Downloads/MCB-AI-Agent/data/my_rag_index.chunks
