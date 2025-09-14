@@ -46,7 +46,7 @@ class VectorStore:
         faiss.normalize_L2(embeddings)
         self.index.add(embeddings.astype('float32'))
 
-        st.success(f"Built FAISS index with {len(chunks)} chunks")
+        # Avoid Streamlit success banners in UI context
         logger.info(f"FAISS index built with {len(chunks)} chunks")
 
     def search(self, query: str, top_k: int = 3) -> List[Tuple[DocumentChunk, float]]:
@@ -76,7 +76,7 @@ class VectorStore:
             faiss.write_index(self.index, f"{filepath}.index")
             with open(f"{filepath}.chunks", "wb") as f:
                 pickle.dump(self.chunks, f)
-            st.success("Index saved successfully!")
+            # Avoid Streamlit success banners; use logs instead
             logger.info(f"Saved index to {filepath}.index and chunks to {filepath}.chunks")
 
     def load_index(self, filepath: str) -> bool:
@@ -85,7 +85,7 @@ class VectorStore:
             self.index = faiss.read_index(f"{filepath}.index")
             with open(f"{filepath}.chunks", "rb") as f:
                 self.chunks = pickle.load(f)
-            st.success("Index loaded successfully!")
+            # Avoid Streamlit success banners in app; log only
             logger.info(f"Loaded index from {filepath}.index with {len(self.chunks)} chunk(s)")
             return True
         except Exception as e:

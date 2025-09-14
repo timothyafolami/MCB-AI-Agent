@@ -47,11 +47,8 @@ def main():
             st.session_state.messages = []
             logger.debug("Conversation cleared")
 
-    # Status line
-    if index_loaded:
-        st.success(f"Index loaded: {st.session_state.index_path}")
-        logger.info(f"Index loaded: {st.session_state.index_path}")
-    else:
+    # Status: avoid success banners; only stop on error
+    if not index_loaded:
         st.error(
             f"Index not found at '{st.session_state.index_path}'. Run the ingestion CLI and restart this app."
         )

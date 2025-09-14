@@ -34,6 +34,7 @@ class RAGSystem:
             model_name = os.getenv("MODEL_NAME", "mixtral-8x7b-32768")  # Default model
 
             if not groq_api_key:
+                # Keep as error because the app cannot operate without it
                 st.error("GROQ_API_KEY not found in environment variables!")
                 logger.error("Missing GROQ_API_KEY in environment")
                 return
@@ -44,7 +45,7 @@ class RAGSystem:
                 temperature=0.1,
                 max_tokens=2048,
             )
-            st.success(f"LLM initialized with model: {model_name}")
+            # Do not show Streamlit success banners; log only
             logger.info(f"Initialized Groq LLM with model={model_name}")
 
         except Exception as e:
